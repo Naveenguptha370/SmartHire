@@ -36,6 +36,7 @@ npm-debug.log*
 # Coverage & testing
 coverage/
 **/coverage/
+*.tsbuildinfo
 
 # IDE & OS
 .vscode/
