@@ -12,6 +12,7 @@ import {
   Bookmark,
   Send,
   Building2,
+  Share2,
 } from 'lucide-react';
 import { PublicLayout } from '../../components/layout/PublicLayout';
 import { Badge, Button, Card, Modal, Skeleton } from '../../components/ui';
@@ -201,6 +202,21 @@ export const JobDetailPage: React.FC = () => {
                     </Button>
                   </Link>
                 ) : null}
+                <Button
+                  size="lg"
+                  variant="ghost"
+                  icon={<Share2 className="w-4 h-4" />}
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(window.location.href);
+                      toast.success('Job link copied to clipboard!');
+                    } catch {
+                      toast.info('Copy the URL from your browser address bar.');
+                    }
+                  }}
+                >
+                  Share
+                </Button>
               </div>
             </Card>
 
