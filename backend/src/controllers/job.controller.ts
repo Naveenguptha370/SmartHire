@@ -75,3 +75,12 @@ export async function remove(req: Request, res: Response, next: NextFunction) {
     next(err);
   }
 }
+
+export async function listSkills(_req: Request, res: Response, next: NextFunction) {
+  try {
+    const skills = await jobService.listAvailableSkills();
+    sendSuccess(res, { skills });
+  } catch (err) {
+    next(err);
+  }
+}

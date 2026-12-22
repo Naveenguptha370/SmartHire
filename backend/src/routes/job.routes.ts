@@ -7,6 +7,7 @@ import { createJobSchema, updateJobSchema, jobQuerySchema } from '../validators/
 const router = Router();
 
 router.get('/', validate({ query: jobQuerySchema }), jobController.listPublic);
+router.get('/meta/skills', jobController.listSkills);
 router.get('/recruiter/mine', authenticate, authorize('RECRUITER'), jobController.listMine);
 router.get('/:id', optionalAuthenticate, jobController.getById);
 router.post('/', authenticate, authorize('RECRUITER'), validate({ body: createJobSchema }), jobController.create);
