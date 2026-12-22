@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Calendar, Video, MapPin, MessageSquare } from 'lucide-react';
+import { Calendar, Video, MapPin, MessageSquare, Download } from 'lucide-react';
 import { DashboardLayout } from '../../components/layout/DashboardLayout';
 import { Button, Card, EmptyState, Modal, Skeleton } from '../../components/ui';
 import { StatusBadge } from '../../components/shared/StatusBadge';
@@ -7,6 +7,7 @@ import { interviewApi } from '../../api/services.api';
 import { Interview } from '../../types';
 import { useToast } from '../../context/ToastContext';
 import { formatDateTime, getApiErrorMessage } from '../../utils/format';
+import { downloadInterviewIcs } from '../../utils/calendar';
 
 export const InterviewManagementPage: React.FC = () => {
   const toast = useToast();
@@ -103,9 +104,14 @@ export const InterviewManagementPage: React.FC = () => {
                   </p>
                 )}
               </div>
-              <Button size="sm" variant="outline" icon={<MessageSquare className="w-3.5 h-3.5" />} onClick={() => openUpdate(iv)}>
-                Update / Feedback
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button size="sm" variant="ghost" icon={<Download className="w-3.5 h-3.5" />} onClick={() => downloadInterviewIcs(iv)}>
+                  .ics
+                </Button>
+                <Button size="sm" variant="outline" icon={<MessageSquare className="w-3.5 h-3.5" />} onClick={() => openUpdate(iv)}>
+                  Update / Feedback
+                </Button>
+              </div>
             </Card>
           ))}
         </div>
