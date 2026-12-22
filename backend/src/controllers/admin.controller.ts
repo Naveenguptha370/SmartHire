@@ -62,3 +62,14 @@ export async function listApplications(_req: Request, res: Response, next: NextF
     next(err);
   }
 }
+
+export async function listAuditLogs(req: Request, res: Response, next: NextFunction) {
+  try {
+    const entityType = typeof req.query.entityType === 'string' ? req.query.entityType : undefined;
+    const limit = typeof req.query.limit === 'string' ? parseInt(req.query.limit, 10) || 50 : 50;
+    const auditLogs = await adminService.listAuditLogs(entityType, limit);
+    sendSuccess(res, { auditLogs });
+  } catch (err) {
+    next(err);
+  }
+}

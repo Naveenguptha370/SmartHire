@@ -13,5 +13,6 @@ router.patch('/users/:id', validate({ body: updateUserStatusSchema }), adminCont
 router.get('/jobs', adminController.listJobs);
 router.patch('/jobs/:id/moderate', validate({ body: moderateJobSchema }), adminController.moderateJob);
 router.get('/applications', adminController.listApplications);
+router.get('/audit-logs', adminController.listAuditLogs);
 
 export default router;

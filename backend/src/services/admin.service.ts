@@ -150,3 +150,14 @@ export async function listAllApplicationsForAdmin() {
     },
   });
 }
+
+export async function listAuditLogs(entityType?: string, limit = 50) {
+  return prisma.auditLog.findMany({
+    where: entityType ? { entityType } : undefined,
+    orderBy: { createdAt: 'desc' },
+    take: Math.min(200, Math.max(1, limit)),
+    include: {
+      user: { select: { fullName: true, email: true, role: true } },
+    },
+  });
+}
