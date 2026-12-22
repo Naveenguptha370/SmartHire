@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Users, Calendar, FileText } from 'lucide-react';
+import { Users, Calendar, FileText, Download } from 'lucide-react';
 import { DashboardLayout } from '../../components/layout/DashboardLayout';
 import { Badge, Button, Card, EmptyState, Modal, Skeleton } from '../../components/ui';
 import { MatchScoreBadge, StatusBadge } from '../../components/shared/StatusBadge';
@@ -7,6 +7,7 @@ import { applicationApi, interviewApi } from '../../api/services.api';
 import { Application } from '../../types';
 import { useToast } from '../../context/ToastContext';
 import { formatDate, getApiErrorMessage } from '../../utils/format';
+import { exportApplicantsToCsv } from '../../utils/csv';
 
 export const ApplicantManagementPage: React.FC = () => {
   const toast = useToast();
@@ -74,6 +75,18 @@ export const ApplicantManagementPage: React.FC = () => {
 
   return (
     <DashboardLayout title="Applicant Management">
+      {apps.length > 0 && (
+        <div className="flex justify-end mb-4">
+          <Button
+            size="sm"
+            variant="outline"
+            icon={<Download className="w-4 h-4" />}
+            onClick={() => exportApplicantsToCsv(apps)}
+          >
+            Export CSV
+          </Button>
+        </div>
+      )}
       {loading ? (
         <Skeleton className="h-64 w-full rounded-2xl" />
       ) : apps.length === 0 ? (
