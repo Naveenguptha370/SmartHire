@@ -29,6 +29,21 @@ export const JobsPage: React.FC = () => {
     (searchParams.get('sortBy') as 'newest' | 'relevance' | 'salary_desc') || 'newest'
   );
   const [page, setPage] = useState(Number(searchParams.get('page')) || 1);
+  const [popularSkills, setPopularSkills] = useState<{ id: string; name: string; count: number }[]>([]);
+
+  useEffect(() => {
+    jobApi
+      .listSkills()
+      .then((res) => {
+        const sorted = res.data.data.skills
+          .map((s) => ({ id: s.id, name: s.name, count: s._count?.jobSkills ?? 0 }))
+          .filter((s) => s.count > 0)
+          .sort((a, b) => b.count - a.count)
+          .slice(0, 10);
+        setPopularSkills(sorted);
+      })
+      .catch(() => {});
+  }, []);
 
   const fetchJobs = useCallback(async () => {
     setLoading(true);
@@ -194,6 +209,31 @@ export const JobsPage: React.FC = () => {
               </div>
             </div>
           </form>
+          {popularSkills.length > 0 && (
+            <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <span className="text-xs font-medium text-slate-500">Popular skills:</span>
+              {popularSkills.map((skill) => {
+                const active = skills.toLowerCase().split(',').map((s) => s.trim()).includes(skill.name.toLowerCase());
+                return (
+                  <button
+                    key={skill.id}
+                    type="button"
+                    onClick={() => {
+                      setSkills(active ? '' : skill.name);
+                      setPage(1);
+                    }}
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                      active
+                        ? 'bg-indigo-600 text-white border-indigo-600'
+                        : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-indigo-300 hover:text-indigo-700'
+                    }`}
+                  >
+                    {skill.name} ({skill.count})
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </Card>
 
         {loading ? (
