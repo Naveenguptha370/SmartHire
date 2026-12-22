@@ -93,4 +93,9 @@ export const adminApi = {
   moderateJob: (id: string, data: { status: string; reason?: string }) =>
     apiClient.patch(`/admin/jobs/${id}/moderate`, data),
   listApplications: () => apiClient.get<{ success: true; data: { applications: Application[] } }>('/admin/applications'),
+  listAuditLogs: (params?: { entityType?: string; limit?: number }) =>
+    apiClient.get<{
+      success: true;
+      data: { auditLogs: AdminAnalyticsData['recentAuditLogs'] };
+    }>('/admin/audit-logs', { params }),
 };
