@@ -22,12 +22,15 @@ export const AdminDashboard: React.FC = () => {
   const [data, setData] = useState<AdminAnalyticsData | null>(null);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
+  const [auditFilter, setAuditFilter] = useState('');
+  const [auditLogs, setAuditLogs] = useState<AdminAnalyticsData['recentAuditLogs']>([]);
 
   const load = async () => {
     setLoading(true);
     try {
       const [aRes, jRes] = await Promise.all([adminApi.getAnalytics(), adminApi.listJobs()]);
       setData(aRes.data.data);
+      setAuditLogs(aRes.data.data.recentAuditLogs);
       setJobs(jRes.data.data.jobs);
     } finally {
       setLoading(false);
@@ -37,6 +40,13 @@ export const AdminDashboard: React.FC = () => {
   useEffect(() => {
     load();
   }, []);
+
+  useEffect(() => {
+    adminApi
+      .listAuditLogs({ entityType: auditFilter || undefined, limit: 25 })
+      .then((res) => setAuditLogs(res.data.data.auditLogs))
+      .catch(() => {});
+  }, [auditFilter]);
 
   const handleModerate = async (jobId: string, status: string) => {
     try {
@@ -149,18 +159,34 @@ export const AdminDashboard: React.FC = () => {
       </Card>
 
       <Card className="p-6">
-        <h2 className="text-base font-bold text-slate-900 mb-4">Recent Audit Logs</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 className="text-base font-bold text-slate-900">Recent Audit Logs</h2>
+          <select
+            value={auditFilter}
+            onChange={(e) => setAuditFilter(e.target.value)}
+            className="px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white outline-none"
+          >
+            <option value="">All Entity Types</option>
+            <option value="USER">User</option>
+            <option value="JOB">Job</option>
+            <option value="DATABASE">Database</option>
+          </select>
+        </div>
         <div className="space-y-2 text-xs">
-          {data?.recentAuditLogs.map((log) => (
-            <div key={log.id} className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <div>
-                <span className="font-bold text-slate-900">{log.action}</span> ·{' '}
-                <span className="text-slate-600">{log.entityType}</span>
-                {log.details && <span className="text-slate-500"> — {log.details}</span>}
+          {auditLogs.length === 0 ? (
+            <p className="text-slate-400 py-4 text-center">No audit logs found for this filter.</p>
+          ) : (
+            auditLogs.map((log) => (
+              <div key={log.id} className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div>
+                  <span className="font-bold text-slate-900">{log.action}</span> ·{' '}
+                  <span className="text-slate-600">{log.entityType}</span>
+                  {log.details && <span className="text-slate-500"> — {log.details}</span>}
+                </div>
+                <span className="text-slate-400">{formatDate(log.createdAt)}</span>
               </div>
-              <span className="text-slate-400">{formatDate(log.createdAt)}</span>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </Card>
     </DashboardLayout>
