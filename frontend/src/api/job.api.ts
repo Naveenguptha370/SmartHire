@@ -30,4 +30,9 @@ export const jobApi = {
     apiClient.put<{ success: true; data: { job: Job } }>(`/jobs/${id}`, data),
 
   remove: (id: string) => apiClient.delete(`/jobs/${id}`),
+
+  listSkills: () =>
+    apiClient.get<{ success: true; data: { skills: { id: string; name: string; category: string; _count?: { jobSkills: number } }[] } }>(
+      '/jobs/meta/skills'
+    ),
 };
