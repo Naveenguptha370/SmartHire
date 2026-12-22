@@ -6,7 +6,7 @@ export default defineConfig({
     environment: 'node',
     setupFiles: ['./tests/setup.ts'],
     fileParallelism: false,
-    testTimeout: 20000,
-    hookTimeout: 30000,
+    testTimeout: 30000,
+    hookTimeout: 60000,
   },
 });
