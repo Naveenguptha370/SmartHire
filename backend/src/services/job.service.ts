@@ -290,3 +290,15 @@ export async function deleteJob(jobId: string, recruiterProfileId: string, role:
   await prisma.job.delete({ where: { id: jobId } });
   return { message: 'Job deleted successfully' };
 }
+
+export async function listAvailableSkills() {
+  return prisma.skill.findMany({
+    orderBy: { name: 'asc' },
+    select: {
+      id: true,
+      name: true,
+      category: true,
+      _count: { select: { jobSkills: true } },
+    },
+  });
+}
