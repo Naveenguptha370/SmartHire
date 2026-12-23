@@ -1,5 +1,10 @@
 """Intelligent candidate-to-job matching, TF-IDF/BM25 ranking, and explainability."""
 
+from smarthire_enterprise.services.matching.explainer import (
+    MatchExplanation,
+    MatchExplainerService,
+    SkillGapItem,
+)
 from smarthire_enterprise.services.matching.scorer import (
     CandidateJobScorer,
     CompatibilityScore,
@@ -20,4 +25,7 @@ __all__ = [
     "CompatibilityScore",
     "JobRequirementSpec",
     "MatchWeights",
+    "MatchExplanation",
+    "MatchExplainerService",
+    "SkillGapItem",
 ]
