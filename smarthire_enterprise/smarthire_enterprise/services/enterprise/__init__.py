@@ -4,6 +4,7 @@ from smarthire_enterprise.services.enterprise.feature_flags import (
     FeatureFlag,
     FeatureFlagService,
 )
+from smarthire_enterprise.services.enterprise.quotas import PlanLimits, QuotaMeteringService
 from smarthire_enterprise.services.enterprise.tenants import (
     TenantManagementService,
     TenantWorkspace,
@@ -14,4 +15,6 @@ __all__ = [
     "TenantWorkspace",
     "FeatureFlag",
     "FeatureFlagService",
+    "PlanLimits",
+    "QuotaMeteringService",
 ]
