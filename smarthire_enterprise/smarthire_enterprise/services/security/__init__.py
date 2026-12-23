@@ -5,6 +5,11 @@ from smarthire_enterprise.services.security.passwords import (
     PasswordPolicyValidator,
     PasswordService,
 )
+from smarthire_enterprise.services.security.rbac import (
+    AccessPrincipal,
+    RBACPolicyEngine,
+    ResourceContext,
+)
 from smarthire_enterprise.services.security.tokens import (
     TokenClaims,
     TokenPair,
@@ -18,4 +23,7 @@ __all__ = [
     "TokenClaims",
     "TokenPair",
     "TokenService",
+    "AccessPrincipal",
+    "RBACPolicyEngine",
+    "ResourceContext",
 ]
