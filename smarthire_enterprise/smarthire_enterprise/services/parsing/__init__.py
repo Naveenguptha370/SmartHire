@@ -4,8 +4,16 @@ from smarthire_enterprise.services.parsing.extractors import (
     ExtractedDocument,
     ResumeTextExtractor,
 )
+from smarthire_enterprise.services.parsing.segmenter import (
+    ResumeSection,
+    ResumeSegmenter,
+    SegmentedResume,
+)
 
 __all__ = [
     "ExtractedDocument",
     "ResumeTextExtractor",
+    "ResumeSection",
+    "ResumeSegmenter",
+    "SegmentedResume",
 ]
