@@ -1,5 +1,14 @@
 """Domain models and schemas for SmartHire Enterprise."""
 
+from smarthire_enterprise.models.ats import (
+    EmploymentOffer,
+    HiringPipeline,
+    JobApplication,
+    ScreeningAnswer,
+    ScreeningQuestion,
+    StageConfig,
+    StageHistoryEntry,
+)
 from smarthire_enterprise.models.base import (
     EntityBase,
     SoftDeleteMixin,
@@ -104,4 +113,11 @@ __all__ = [
     "InterviewRubric",
     "CriterionScore",
     "InterviewScorecard",
+    "StageConfig",
+    "HiringPipeline",
+    "StageHistoryEntry",
+    "ScreeningQuestion",
+    "ScreeningAnswer",
+    "JobApplication",
+    "EmploymentOffer",
 ]
