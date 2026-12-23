@@ -18,6 +18,7 @@ from smarthire_enterprise.db.repositories import (
     SQLAlchemyRepository,
     UserRepository,
 )
+from smarthire_enterprise.db.search_index import InvertedSearchIndex, SearchHit
 
 __all__ = [
     "BaseORM",
@@ -35,4 +36,6 @@ __all__ = [
     "ApplicationRepository",
     "CacheStats",
     "TTLLRUCache",
+    "InvertedSearchIndex",
+    "SearchHit",
 ]
