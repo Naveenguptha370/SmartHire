@@ -4,6 +4,12 @@ from smarthire_enterprise.services.enterprise.feature_flags import (
     FeatureFlag,
     FeatureFlagService,
 )
+from smarthire_enterprise.services.enterprise.health_diagnostics import (
+    CircuitBreaker,
+    HealthDiagnosticsService,
+    HealthProbeResult,
+    SystemDiagnosticsReport,
+)
 from smarthire_enterprise.services.enterprise.moderation import (
     ContentModerationService,
     ModerationAssessment,
@@ -39,4 +45,8 @@ __all__ = [
     "RetentionSweepReport",
     "ContentModerationService",
     "ModerationAssessment",
+    "CircuitBreaker",
+    "HealthDiagnosticsService",
+    "HealthProbeResult",
+    "SystemDiagnosticsReport",
 ]
