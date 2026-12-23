@@ -5,9 +5,17 @@ from smarthire_enterprise.services.security.passwords import (
     PasswordPolicyValidator,
     PasswordService,
 )
+from smarthire_enterprise.services.security.tokens import (
+    TokenClaims,
+    TokenPair,
+    TokenService,
+)
 
 __all__ = [
     "PasswordPolicyResult",
     "PasswordPolicyValidator",
     "PasswordService",
+    "TokenClaims",
+    "TokenPair",
+    "TokenService",
 ]
