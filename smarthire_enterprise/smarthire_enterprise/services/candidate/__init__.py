@@ -19,6 +19,12 @@ from smarthire_enterprise.services.candidate.timeline import (
     CareerProgression,
     TimelineGap,
 )
+from smarthire_enterprise.services.candidate.workflow import (
+    CandidateLifecycleState,
+    CandidateWorkflowService,
+    ProfileCompletenessReport,
+    StateTransitionEvent,
+)
 
 __all__ = [
     "SkillDefinition",
@@ -32,4 +38,8 @@ __all__ = [
     "CandidateSearchCriteria",
     "SavedCandidateSearch",
     "TalentPoolService",
+    "CandidateLifecycleState",
+    "CandidateWorkflowService",
+    "ProfileCompletenessReport",
+    "StateTransitionEvent",
 ]
