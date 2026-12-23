@@ -6,6 +6,7 @@ from smarthire_enterprise.services.security.passwords import (
     PasswordPolicyValidator,
     PasswordService,
 )
+from smarthire_enterprise.services.security.privacy_gdpr import PrivacyGDPRService
 from smarthire_enterprise.services.security.rate_limiter import (
     RateLimitDecision,
     SlidingWindowRateLimiter,
@@ -39,4 +40,5 @@ __all__ = [
     "SlidingWindowRateLimiter",
     "TokenBucketRateLimiter",
     "InputSanitizer",
+    "PrivacyGDPRService",
 ]
