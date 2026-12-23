@@ -9,6 +9,10 @@ from smarthire_enterprise.services.interviews.load_balancer import (
     InterviewerLoadBalancer,
     PanelRecommendation,
 )
+from smarthire_enterprise.services.interviews.reminders import (
+    InterviewReminder,
+    InterviewReminderService,
+)
 from smarthire_enterprise.services.interviews.rubrics import RubricEvaluationResult, RubricService
 from smarthire_enterprise.services.interviews.scheduler import InterviewSchedulerService
 from smarthire_enterprise.services.interviews.scorecards import PanelConsensus, ScorecardService
@@ -24,4 +28,6 @@ __all__ = [
     "ScorecardService",
     "InterviewCalibrationService",
     "InterviewerCalibrationReport",
+    "InterviewReminder",
+    "InterviewReminderService",
 ]
