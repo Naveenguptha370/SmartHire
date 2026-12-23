@@ -19,3 +19,11 @@ services:
       - "5173:80"
     depends_on:
       - backend
+
+  enterprise-api:
+    build: ./smarthire_enterprise
+    ports:
+      - "8000:8000"
+    environment:
+      - SMARTHIRE_ENVIRONMENT=production
+      - SMARTHIRE_DATABASE_URL=sqlite:///./smarthire_enterprise.db
