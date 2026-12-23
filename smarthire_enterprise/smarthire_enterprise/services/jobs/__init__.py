@@ -9,6 +9,7 @@ from smarthire_enterprise.services.jobs.jd_analyzer import (
     JobDescriptionAnalysis,
     JobDescriptionAnalyzer,
 )
+from smarthire_enterprise.services.jobs.lifecycle import JobLifecycleService
 from smarthire_enterprise.services.jobs.requisition import (
     DepartmentHeadcountSummary,
     RequisitionService,
@@ -30,4 +31,5 @@ __all__ = [
     "CompensationBenchmarkService",
     "MarketBenchmark",
     "JobSyndicationService",
+    "JobLifecycleService",
 ]
