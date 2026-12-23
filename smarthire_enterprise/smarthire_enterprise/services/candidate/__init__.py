@@ -1,5 +1,9 @@
 """Candidate management, skill taxonomy, timeline, and workflow services."""
 
+from smarthire_enterprise.services.candidate.deduplication import (
+    CandidateDeduplicationService,
+    DuplicateMatch,
+)
 from smarthire_enterprise.services.candidate.skill_taxonomy import (
     SkillDefinition,
     SkillTaxonomyService,
@@ -16,4 +20,6 @@ __all__ = [
     "CandidateTimelineService",
     "CareerProgression",
     "TimelineGap",
+    "CandidateDeduplicationService",
+    "DuplicateMatch",
 ]
