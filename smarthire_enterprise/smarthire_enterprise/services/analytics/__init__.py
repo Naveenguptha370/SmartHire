@@ -5,6 +5,10 @@ from smarthire_enterprise.services.analytics.diversity_eeo import (
     EEOAnalyticsService,
     EEOParityReport,
 )
+from smarthire_enterprise.services.analytics.forecasting import (
+    HiringCapacityForecast,
+    HiringForecastService,
+)
 from smarthire_enterprise.services.analytics.funnel import (
     FunnelAnalyticsService,
     FunnelReport,
@@ -38,4 +42,6 @@ __all__ = [
     "CohortSelectionRate",
     "EEOAnalyticsService",
     "EEOParityReport",
+    "HiringCapacityForecast",
+    "HiringForecastService",
 ]
