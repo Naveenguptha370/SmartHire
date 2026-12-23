@@ -10,6 +10,13 @@ from smarthire_enterprise.db.engine import (
     JobORM,
     UserORM,
 )
+from smarthire_enterprise.db.repositories import (
+    ApplicationRepository,
+    CandidateRepository,
+    JobRepository,
+    SQLAlchemyRepository,
+    UserRepository,
+)
 
 __all__ = [
     "BaseORM",
@@ -20,4 +27,9 @@ __all__ = [
     "InterviewORM",
     "AuditLogORM",
     "DatabaseEngine",
+    "SQLAlchemyRepository",
+    "UserRepository",
+    "CandidateRepository",
+    "JobRepository",
+    "ApplicationRepository",
 ]
