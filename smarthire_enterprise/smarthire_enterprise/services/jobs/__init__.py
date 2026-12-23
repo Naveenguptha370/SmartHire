@@ -1,5 +1,9 @@
 """Job management, requisitions, templates, JD analysis, syndication, and employer dashboard."""
 
+from smarthire_enterprise.services.jobs.compensation import (
+    CompensationBenchmarkService,
+    MarketBenchmark,
+)
 from smarthire_enterprise.services.jobs.jd_analyzer import (
     BiasFinding,
     JobDescriptionAnalysis,
@@ -22,4 +26,6 @@ __all__ = [
     "BiasFinding",
     "JobDescriptionAnalysis",
     "JobDescriptionAnalyzer",
+    "CompensationBenchmarkService",
+    "MarketBenchmark",
 ]
