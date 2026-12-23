@@ -1,5 +1,6 @@
 """Database engine, ORM tables, repositories, caching, search index, and seeder."""
 
+from smarthire_enterprise.db.cache import CacheStats, TTLLRUCache
 from smarthire_enterprise.db.engine import (
     ApplicationORM,
     AuditLogORM,
@@ -32,4 +33,6 @@ __all__ = [
     "CandidateRepository",
     "JobRepository",
     "ApplicationRepository",
+    "CacheStats",
+    "TTLLRUCache",
 ]
