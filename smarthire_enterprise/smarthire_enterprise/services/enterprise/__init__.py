@@ -9,6 +9,11 @@ from smarthire_enterprise.services.enterprise.tenants import (
     TenantManagementService,
     TenantWorkspace,
 )
+from smarthire_enterprise.services.enterprise.webhooks import (
+    WebhookDelivery,
+    WebhookDispatcherService,
+    WebhookSubscription,
+)
 
 __all__ = [
     "TenantManagementService",
@@ -17,4 +22,7 @@ __all__ = [
     "FeatureFlagService",
     "PlanLimits",
     "QuotaMeteringService",
+    "WebhookDelivery",
+    "WebhookDispatcherService",
+    "WebhookSubscription",
 ]
