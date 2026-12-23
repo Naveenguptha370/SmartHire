@@ -1,6 +1,10 @@
 """Interview scheduling, load balancing, .ics calendar, rubrics, scorecards, and calibration."""
 
 from smarthire_enterprise.services.interviews.calendar_ics import ICSInviteGenerator
+from smarthire_enterprise.services.interviews.calibration import (
+    InterviewCalibrationService,
+    InterviewerCalibrationReport,
+)
 from smarthire_enterprise.services.interviews.load_balancer import (
     InterviewerLoadBalancer,
     PanelRecommendation,
@@ -18,4 +22,6 @@ __all__ = [
     "RubricService",
     "PanelConsensus",
     "ScorecardService",
+    "InterviewCalibrationService",
+    "InterviewerCalibrationReport",
 ]
