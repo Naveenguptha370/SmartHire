@@ -5,6 +5,7 @@ from smarthire_enterprise.services.interviews.load_balancer import (
     InterviewerLoadBalancer,
     PanelRecommendation,
 )
+from smarthire_enterprise.services.interviews.rubrics import RubricEvaluationResult, RubricService
 from smarthire_enterprise.services.interviews.scheduler import InterviewSchedulerService
 
 __all__ = [
@@ -12,4 +13,6 @@ __all__ = [
     "InterviewerLoadBalancer",
     "PanelRecommendation",
     "ICSInviteGenerator",
+    "RubricEvaluationResult",
+    "RubricService",
 ]
