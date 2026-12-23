@@ -16,6 +16,7 @@ from smarthire_enterprise.services.security.rbac import (
     RBACPolicyEngine,
     ResourceContext,
 )
+from smarthire_enterprise.services.security.sanitizer import InputSanitizer
 from smarthire_enterprise.services.security.tokens import (
     TokenClaims,
     TokenPair,
@@ -37,4 +38,5 @@ __all__ = [
     "RateLimitDecision",
     "SlidingWindowRateLimiter",
     "TokenBucketRateLimiter",
+    "InputSanitizer",
 ]
