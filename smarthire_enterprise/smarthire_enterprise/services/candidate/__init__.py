@@ -8,6 +8,12 @@ from smarthire_enterprise.services.candidate.skill_taxonomy import (
     SkillDefinition,
     SkillTaxonomyService,
 )
+from smarthire_enterprise.services.candidate.talent_pool import (
+    CandidateSearchCriteria,
+    SavedCandidateSearch,
+    TalentPool,
+    TalentPoolService,
+)
 from smarthire_enterprise.services.candidate.timeline import (
     CandidateTimelineService,
     CareerProgression,
@@ -22,4 +28,8 @@ __all__ = [
     "TimelineGap",
     "CandidateDeduplicationService",
     "DuplicateMatch",
+    "TalentPool",
+    "CandidateSearchCriteria",
+    "SavedCandidateSearch",
+    "TalentPoolService",
 ]
