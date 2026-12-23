@@ -34,6 +34,15 @@ from smarthire_enterprise.models.enums import (
     TenantPlan,
     UserRole,
 )
+from smarthire_enterprise.models.interview import (
+    AvailabilitySlot,
+    CriterionScore,
+    InterviewerProfile,
+    InterviewRubric,
+    InterviewScorecard,
+    InterviewSession,
+    RubricCriterion,
+)
 from smarthire_enterprise.models.job import (
     CompanyProfile,
     HiringTeamMember,
@@ -88,4 +97,11 @@ __all__ = [
     "JobPosting",
     "JobSkillRequirement",
     "JobViewEvent",
+    "AvailabilitySlot",
+    "InterviewerProfile",
+    "InterviewSession",
+    "RubricCriterion",
+    "InterviewRubric",
+    "CriterionScore",
+    "InterviewScorecard",
 ]
