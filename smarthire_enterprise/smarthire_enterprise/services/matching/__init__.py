@@ -5,6 +5,10 @@ from smarthire_enterprise.services.matching.explainer import (
     MatchExplainerService,
     SkillGapItem,
 )
+from smarthire_enterprise.services.matching.recommender import (
+    BidirectionalRecommender,
+    RankedRecommendation,
+)
 from smarthire_enterprise.services.matching.scorer import (
     CandidateJobScorer,
     CompatibilityScore,
@@ -28,4 +32,6 @@ __all__ = [
     "MatchExplanation",
     "MatchExplainerService",
     "SkillGapItem",
+    "BidirectionalRecommender",
+    "RankedRecommendation",
 ]
