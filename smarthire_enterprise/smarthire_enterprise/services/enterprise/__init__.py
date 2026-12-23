@@ -1,5 +1,9 @@
 """Enterprise multi-tenancy, feature flags, quotas, webhooks, retention, moderation, and admin."""
 
+from smarthire_enterprise.services.enterprise.admin_console import (
+    AdminOverviewSnapshot,
+    EnterpriseAdminConsoleService,
+)
 from smarthire_enterprise.services.enterprise.feature_flags import (
     FeatureFlag,
     FeatureFlagService,
@@ -49,4 +53,6 @@ __all__ = [
     "HealthDiagnosticsService",
     "HealthProbeResult",
     "SystemDiagnosticsReport",
+    "AdminOverviewSnapshot",
+    "EnterpriseAdminConsoleService",
 ]
