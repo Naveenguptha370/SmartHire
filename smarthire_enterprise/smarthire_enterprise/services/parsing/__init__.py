@@ -8,6 +8,10 @@ from smarthire_enterprise.services.parsing.extractors import (
     ExtractedDocument,
     ResumeTextExtractor,
 )
+from smarthire_enterprise.services.parsing.quality_analyzer import (
+    ResumeQualityAnalyzer,
+    ResumeQualityReport,
+)
 from smarthire_enterprise.services.parsing.segmenter import (
     ResumeSection,
     ResumeSegmenter,
@@ -22,4 +26,6 @@ __all__ = [
     "SegmentedResume",
     "ParsedResumeEntities",
     "ResumeEntityExtractor",
+    "ResumeQualityAnalyzer",
+    "ResumeQualityReport",
 ]
