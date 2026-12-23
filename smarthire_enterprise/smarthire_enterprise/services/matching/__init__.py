@@ -1,5 +1,11 @@
 """Intelligent candidate-to-job matching, TF-IDF/BM25 ranking, and explainability."""
 
+from smarthire_enterprise.services.matching.scorer import (
+    CandidateJobScorer,
+    CompatibilityScore,
+    JobRequirementSpec,
+    MatchWeights,
+)
 from smarthire_enterprise.services.matching.tfidf_bm25 import (
     BM25Scorer,
     HybridTextSimilarityEngine,
@@ -10,4 +16,8 @@ __all__ = [
     "BM25Scorer",
     "TfIdfCosineScorer",
     "HybridTextSimilarityEngine",
+    "CandidateJobScorer",
+    "CompatibilityScore",
+    "JobRequirementSpec",
+    "MatchWeights",
 ]
