@@ -4,8 +4,14 @@ from smarthire_enterprise.services.jobs.requisition import (
     DepartmentHeadcountSummary,
     RequisitionService,
 )
+from smarthire_enterprise.services.jobs.templates import (
+    JobTemplate,
+    JobTemplateService,
+)
 
 __all__ = [
     "DepartmentHeadcountSummary",
     "RequisitionService",
+    "JobTemplate",
+    "JobTemplateService",
 ]
