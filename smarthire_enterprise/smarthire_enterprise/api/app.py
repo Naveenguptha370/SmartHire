@@ -8,7 +8,7 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from smarthire_enterprise.api.routers import analytics, ats, auth, candidates, interviews, jobs
+from smarthire_enterprise.api.routers import admin, analytics, ats, auth, candidates, interviews, jobs
 from smarthire_enterprise.api.state import AppState
 from smarthire_enterprise.core.config import Settings
 from smarthire_enterprise.core.exceptions import SmartHireError
@@ -59,5 +59,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(ats.router)
     app.include_router(interviews.router)
     app.include_router(analytics.router)
+    app.include_router(admin.router)
 
     return app
