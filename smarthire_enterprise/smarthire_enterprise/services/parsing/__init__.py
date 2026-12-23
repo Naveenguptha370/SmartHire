@@ -1,5 +1,9 @@
 """Resume text extraction, section segmentation, entity extraction, and quality analysis."""
 
+from smarthire_enterprise.services.parsing.entity_extractor import (
+    ParsedResumeEntities,
+    ResumeEntityExtractor,
+)
 from smarthire_enterprise.services.parsing.extractors import (
     ExtractedDocument,
     ResumeTextExtractor,
@@ -16,4 +20,6 @@ __all__ = [
     "ResumeSection",
     "ResumeSegmenter",
     "SegmentedResume",
+    "ParsedResumeEntities",
+    "ResumeEntityExtractor",
 ]
