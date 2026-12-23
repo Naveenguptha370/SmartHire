@@ -5,6 +5,10 @@ from smarthire_enterprise.services.analytics.diversity_eeo import (
     EEOAnalyticsService,
     EEOParityReport,
 )
+from smarthire_enterprise.services.analytics.executive_summary import (
+    ExecutiveAnalyticsService,
+    ExecutiveKPISnapshot,
+)
 from smarthire_enterprise.services.analytics.forecasting import (
     HiringCapacityForecast,
     HiringForecastService,
@@ -46,4 +50,6 @@ __all__ = [
     "HiringCapacityForecast",
     "HiringForecastService",
     "ReportBuilderService",
+    "ExecutiveAnalyticsService",
+    "ExecutiveKPISnapshot",
 ]
