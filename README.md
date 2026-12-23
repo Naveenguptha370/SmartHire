@@ -74,3 +74,30 @@ npm run build
 - **Candidate Portal:** Dashboard stats & completion bar, profile editor, PDF/DOCX/TXT resume upload & skill extraction, transparent match score breakdown, application timeline & withdrawal, saved jobs, notifications.
 - **Recruiter Portal:** Analytics dashboard with Recharts bar/pie charts, full job CRUD with auto-skill extraction, applicant management sorted by match score, resume viewer, online/offline interview scheduling & feedback.
 - **Admin Portal:** Platform analytics, user suspension/reactivation, job moderation queue, audit logs.
+
+
+---
+
+## SmartHire Enterprise Python Platform (`smarthire_enterprise/`)
+
+In addition to the TypeScript/React portal, SmartHire includes a full-featured **Python 3.12 Enterprise Platform** (`smarthire_enterprise/`) powered by **FastAPI**, **Pydantic v2**, **SQLAlchemy 2.0**, **scikit-learn**, **PyMuPDF**, **python-docx**, **PyJWT**, **bcrypt**, and **pytest**:
+
+- **Candidate & Resume Intelligence:** Skill taxonomy, career timeline overlap/gap analysis, fuzzy deduplication, talent pools, CSV/JSON bulk I/O, PDF/DOCX/HTML text extraction, section segmentation, entity extraction, and ATS quality scoring.
+- **Intelligent Matching:** Okapi BM25 + TF-IDF cosine hybrid ranking, multi-factor compatibility scoring, explainable skill-gap reports, and diversity-aware bidirectional recommendations.
+- **Jobs, Interviews & ATS:** Requisition approvals, JD bias/inclusivity linter, market salary benchmarking, RSS/JSON/Schema.org syndication, multi-party slot intersection scheduler, `.ics` invites, rubrics, blind scorecards, calibration, automated ATS rules, SLA bottleneck monitor, offers, and silver-medalist rediscovery.
+- **Enterprise, Security & Compliance:** Multi-tenancy, feature flags, plan quotas, HMAC-SHA256 webhooks, data retention with legal holds, spam/scam job moderation, RBAC/ABAC, JWT refresh rotation, API keys, rate limiters, GDPR export/erasure, SHA-256 tamper-evident audit chain, SOC2/ISO27001 checks, and AEDT bias audits.
+- **API, SDK & CLI:** FastAPI v2 REST API (`/api/v2/*`), typed `SmartHireClient` SDK, and Click CLI (`smarthire-cli`).
+
+### Run Python Enterprise API & Tests
+
+```bash
+cd smarthire_enterprise
+pip install -e ".[dev]"
+pytest
+uvicorn smarthire_enterprise.api.app:create_app --factory --host 0.0.0.0 --port 8000
+```
+
+### Enterprise Documentation
+- [Python Enterprise Architecture](docs/PYTHON_ENTERPRISE_ARCHITECTURE.md)
+- [Python v2 REST API Reference](docs/PYTHON_API_REFERENCE.md)
+- [Development Progress Report](DEVELOPMENT_PROGRESS.md)
