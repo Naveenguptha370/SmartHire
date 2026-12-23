@@ -19,6 +19,7 @@ from smarthire_enterprise.db.repositories import (
     UserRepository,
 )
 from smarthire_enterprise.db.search_index import InvertedSearchIndex, SearchHit
+from smarthire_enterprise.db.seeder import EnterpriseDatasetSeeder, SeedDataset
 
 __all__ = [
     "BaseORM",
@@ -38,4 +39,6 @@ __all__ = [
     "TTLLRUCache",
     "InvertedSearchIndex",
     "SearchHit",
+    "EnterpriseDatasetSeeder",
+    "SeedDataset",
 ]
