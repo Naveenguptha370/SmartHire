@@ -18,6 +18,7 @@ from smarthire_enterprise.services.analytics.recruiter_metrics import (
     RecruiterMetricsService,
     RecruiterProductivityReport,
 )
+from smarthire_enterprise.services.analytics.report_builder import ReportBuilderService
 from smarthire_enterprise.services.analytics.sourcing import (
     ChannelAttribution,
     SourcingAnalyticsService,
@@ -44,4 +45,5 @@ __all__ = [
     "EEOParityReport",
     "HiringCapacityForecast",
     "HiringForecastService",
+    "ReportBuilderService",
 ]
