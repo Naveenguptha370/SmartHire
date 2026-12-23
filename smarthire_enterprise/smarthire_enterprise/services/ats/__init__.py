@@ -5,6 +5,7 @@ from smarthire_enterprise.services.ats.automation_rules import (
     AutomationExecutionRecord,
     AutomationRule,
 )
+from smarthire_enterprise.services.ats.offer_manager import OfferManagerService
 from smarthire_enterprise.services.ats.pipeline_engine import ATSPipelineEngine
 from smarthire_enterprise.services.ats.screening import (
     ScreeningEvaluationResult,
@@ -26,4 +27,5 @@ __all__ = [
     "PipelineBottleneck",
     "SLABottleneckMonitor",
     "SLABreachAlert",
+    "OfferManagerService",
 ]
