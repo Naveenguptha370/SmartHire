@@ -4,6 +4,11 @@ from smarthire_enterprise.services.jobs.compensation import (
     CompensationBenchmarkService,
     MarketBenchmark,
 )
+from smarthire_enterprise.services.jobs.employer_dashboard import (
+    EmployerDashboardService,
+    EmployerDashboardSnapshot,
+    JobPerformanceMetric,
+)
 from smarthire_enterprise.services.jobs.jd_analyzer import (
     BiasFinding,
     JobDescriptionAnalysis,
@@ -32,4 +37,7 @@ __all__ = [
     "MarketBenchmark",
     "JobSyndicationService",
     "JobLifecycleService",
+    "EmployerDashboardService",
+    "EmployerDashboardSnapshot",
+    "JobPerformanceMetric",
 ]
