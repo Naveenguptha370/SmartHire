@@ -5,6 +5,10 @@ from smarthire_enterprise.services.analytics.funnel import (
     FunnelReport,
     StageFunnelMetric,
 )
+from smarthire_enterprise.services.analytics.recruiter_metrics import (
+    RecruiterMetricsService,
+    RecruiterProductivityReport,
+)
 from smarthire_enterprise.services.analytics.sourcing import (
     ChannelAttribution,
     SourcingAnalyticsService,
@@ -24,4 +28,6 @@ __all__ = [
     "VelocityReport",
     "ChannelAttribution",
     "SourcingAnalyticsService",
+    "RecruiterMetricsService",
+    "RecruiterProductivityReport",
 ]
