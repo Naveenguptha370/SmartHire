@@ -5,6 +5,11 @@ from smarthire_enterprise.services.enterprise.feature_flags import (
     FeatureFlagService,
 )
 from smarthire_enterprise.services.enterprise.quotas import PlanLimits, QuotaMeteringService
+from smarthire_enterprise.services.enterprise.retention import (
+    DataRetentionService,
+    RetentionPolicy,
+    RetentionSweepReport,
+)
 from smarthire_enterprise.services.enterprise.tenants import (
     TenantManagementService,
     TenantWorkspace,
@@ -25,4 +30,7 @@ __all__ = [
     "WebhookDelivery",
     "WebhookDispatcherService",
     "WebhookSubscription",
+    "DataRetentionService",
+    "RetentionPolicy",
+    "RetentionSweepReport",
 ]
