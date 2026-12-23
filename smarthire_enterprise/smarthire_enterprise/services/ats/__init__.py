@@ -5,6 +5,11 @@ from smarthire_enterprise.services.ats.automation_rules import (
     AutomationExecutionRecord,
     AutomationRule,
 )
+from smarthire_enterprise.services.ats.communications import (
+    CandidateCommunicationService,
+    MessageTemplate,
+    OutboundMessage,
+)
 from smarthire_enterprise.services.ats.offer_manager import OfferManagerService
 from smarthire_enterprise.services.ats.pipeline_engine import ATSPipelineEngine
 from smarthire_enterprise.services.ats.screening import (
@@ -28,4 +33,7 @@ __all__ = [
     "SLABottleneckMonitor",
     "SLABreachAlert",
     "OfferManagerService",
+    "CandidateCommunicationService",
+    "MessageTemplate",
+    "OutboundMessage",
 ]
