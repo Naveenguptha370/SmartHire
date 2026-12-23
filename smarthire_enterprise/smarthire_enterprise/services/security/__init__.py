@@ -6,6 +6,11 @@ from smarthire_enterprise.services.security.passwords import (
     PasswordPolicyValidator,
     PasswordService,
 )
+from smarthire_enterprise.services.security.rate_limiter import (
+    RateLimitDecision,
+    SlidingWindowRateLimiter,
+    TokenBucketRateLimiter,
+)
 from smarthire_enterprise.services.security.rbac import (
     AccessPrincipal,
     RBACPolicyEngine,
@@ -29,4 +34,7 @@ __all__ = [
     "ResourceContext",
     "APIKeyRecord",
     "APIKeyService",
+    "RateLimitDecision",
+    "SlidingWindowRateLimiter",
+    "TokenBucketRateLimiter",
 ]
