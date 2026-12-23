@@ -34,6 +34,14 @@ from smarthire_enterprise.models.enums import (
     TenantPlan,
     UserRole,
 )
+from smarthire_enterprise.models.job import (
+    CompanyProfile,
+    HiringTeamMember,
+    JobPosting,
+    JobRequisition,
+    JobSkillRequirement,
+    JobViewEvent,
+)
 from smarthire_enterprise.models.user import (
     PermissionGrant,
     UserAccount,
@@ -74,4 +82,10 @@ __all__ = [
     "CandidateProfile",
     "CandidateNote",
     "CandidateReferral",
+    "CompanyProfile",
+    "HiringTeamMember",
+    "JobRequisition",
+    "JobPosting",
+    "JobSkillRequirement",
+    "JobViewEvent",
 ]
