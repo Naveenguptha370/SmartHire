@@ -13,6 +13,7 @@ from smarthire_enterprise.services.jobs.requisition import (
     DepartmentHeadcountSummary,
     RequisitionService,
 )
+from smarthire_enterprise.services.jobs.syndication import JobSyndicationService
 from smarthire_enterprise.services.jobs.templates import (
     JobTemplate,
     JobTemplateService,
@@ -28,4 +29,5 @@ __all__ = [
     "JobDescriptionAnalyzer",
     "CompensationBenchmarkService",
     "MarketBenchmark",
+    "JobSyndicationService",
 ]
