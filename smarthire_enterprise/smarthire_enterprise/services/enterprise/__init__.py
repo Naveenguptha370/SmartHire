@@ -1,5 +1,9 @@
 """Enterprise multi-tenancy, feature flags, quotas, webhooks, retention, moderation, and admin."""
 
+from smarthire_enterprise.services.enterprise.feature_flags import (
+    FeatureFlag,
+    FeatureFlagService,
+)
 from smarthire_enterprise.services.enterprise.tenants import (
     TenantManagementService,
     TenantWorkspace,
@@ -8,4 +12,6 @@ from smarthire_enterprise.services.enterprise.tenants import (
 __all__ = [
     "TenantManagementService",
     "TenantWorkspace",
+    "FeatureFlag",
+    "FeatureFlagService",
 ]
