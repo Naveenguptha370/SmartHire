@@ -1,5 +1,6 @@
 """Authentication, RBAC/ABAC, API keys, rate limiting, sanitization, GDPR, and audit chain."""
 
+from smarthire_enterprise.services.security.api_keys import APIKeyRecord, APIKeyService
 from smarthire_enterprise.services.security.passwords import (
     PasswordPolicyResult,
     PasswordPolicyValidator,
@@ -26,4 +27,6 @@ __all__ = [
     "AccessPrincipal",
     "RBACPolicyEngine",
     "ResourceContext",
+    "APIKeyRecord",
+    "APIKeyService",
 ]
