@@ -12,6 +12,10 @@ from smarthire_enterprise.services.ats.communications import (
 )
 from smarthire_enterprise.services.ats.offer_manager import OfferManagerService
 from smarthire_enterprise.services.ats.pipeline_engine import ATSPipelineEngine
+from smarthire_enterprise.services.ats.rediscovery import (
+    SilverMedalistMatch,
+    TalentRediscoveryService,
+)
 from smarthire_enterprise.services.ats.screening import (
     ScreeningEvaluationResult,
     ScreeningQuestionnaireService,
@@ -36,4 +40,6 @@ __all__ = [
     "CandidateCommunicationService",
     "MessageTemplate",
     "OutboundMessage",
+    "SilverMedalistMatch",
+    "TalentRediscoveryService",
 ]
