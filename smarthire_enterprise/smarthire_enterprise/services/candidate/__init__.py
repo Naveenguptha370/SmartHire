@@ -4,6 +4,11 @@ from smarthire_enterprise.services.candidate.deduplication import (
     CandidateDeduplicationService,
     DuplicateMatch,
 )
+from smarthire_enterprise.services.candidate.importer_exporter import (
+    BulkImportReport,
+    CandidateImporterExporter,
+    ImportRowError,
+)
 from smarthire_enterprise.services.candidate.skill_taxonomy import (
     SkillDefinition,
     SkillTaxonomyService,
@@ -42,4 +47,7 @@ __all__ = [
     "CandidateWorkflowService",
     "ProfileCompletenessReport",
     "StateTransitionEvent",
+    "BulkImportReport",
+    "CandidateImporterExporter",
+    "ImportRowError",
 ]
