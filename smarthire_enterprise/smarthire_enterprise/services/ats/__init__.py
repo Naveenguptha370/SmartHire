@@ -10,6 +10,11 @@ from smarthire_enterprise.services.ats.screening import (
     ScreeningEvaluationResult,
     ScreeningQuestionnaireService,
 )
+from smarthire_enterprise.services.ats.sla_monitor import (
+    PipelineBottleneck,
+    SLABottleneckMonitor,
+    SLABreachAlert,
+)
 
 __all__ = [
     "ATSPipelineEngine",
@@ -18,4 +23,7 @@ __all__ = [
     "AutomationRule",
     "ScreeningEvaluationResult",
     "ScreeningQuestionnaireService",
+    "PipelineBottleneck",
+    "SLABottleneckMonitor",
+    "SLABreachAlert",
 ]
